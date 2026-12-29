@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "packages": [
+    {
+      "name": "checklamp",
+      "version": "0.5.0",
+      "title": "CheckLamp",
+      "type": "component",
+      "category": "ui",
+      "description": {
+        "ko": "폼에 올려 켜짐과 꺼짐을 표시하는 TCheckLamp 예제입니다. 디자인 패키지에서 컴포넌트와 속성 편집기를 등록하는 방법을 살펴볼 수 있습니다.",
+        "en": "A sample indicator control. See how a design package registers TCheckLamp and its property editors."
+      },
+      "author": "civilian7",
+      "license": "MIT",
+      "repository": "https://github.com/civilian7/lumiStudio",
+      "commit": "f2006627473ca68f99b7daf372e1b94493c2a295",
+      "entry": "tests/designpkg/checkpkg.fpk",
+      "platforms": [
+        "win64"
+      ],
+      "requires": {
+        "lumistudio": ">=0.5.0"
+      },
+      "dependencies": {},
+      "example": true
+    }
+  ],
+  "releases": {
+    "civilian7/lumiStudio": [
+      {
+        "tag": "v0.5.0",
+        "date": "2026-12-28T15:27:57Z",
+        "downloads": 12
+      },
+      {
+        "tag": "v0.4.0",
+        "date": "2026-12-28T03:55:06Z",
+        "downloads": 11
+      }
+    ]
+  }
+}

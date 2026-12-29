@@ -1,0 +1,38 @@
+name: Registry
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['packages/**', 'build.mjs', 'package-format.js', '.github/workflows/registry.yml']
+  schedule:
+    - cron: '8 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node build.mjs
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: publish-registry
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node build.mjs --write
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git add registry.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh reviewed package index'
+          git push
